@@ -322,10 +322,6 @@ export default async function HomePage({ params }: PageProps) {
                     loading="lazy"
                   />
                 </div>
-                <div className="p-2 flex justify-between items-center text-text-tertiary label-caps">
-                  <span>{isZh ? '图 2.1 — 左手珍珠位置' : 'FIG 2.1 — Left Hand Pearl Placement'}</span>
-                  <span className="text-brass-deep">{isZh ? '黄铜机械示意' : 'Brass Mechanism Schematic'}</span>
-                </div>
               </div>
             </div>
           </div>
