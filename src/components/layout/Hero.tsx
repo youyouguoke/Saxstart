@@ -94,11 +94,6 @@ export function Hero({ lang = 'en' }: HeroProps) {
                   className="w-full h-auto object-cover"
                   loading="eager"
                 />
-                <div className="absolute bottom-3 right-3 bg-surface-white/90 px-2.5 py-1 rounded-sm">
-                  <span className="label-caps text-text-secondary">
-                    {isZh ? '图版 01 · 清晨琴房' : 'Plate No. 01 · Morning Studio'}
-                  </span>
-                </div>
               </div>
             </div>
           </div>
