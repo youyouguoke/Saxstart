@@ -1,26 +1,170 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+ * SaxStart Design Tokens — Warm Analog Studio
+ * Design truth source: stitch_saxstart_analog_studio_homepage/warm_analog_studio/DESIGN.md
+ *
+ * Style: tactile editorial craft — archival music atelier / Blue Note sleeves.
+ * Warm ivory papers, patinated brass, burnt-orange lacquer accents,
+ * 1px hairline rules, strict 4px radius, zero synthetic drop shadows.
+ */
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* ── Surfaces (warm ivory paper stack) ── */
+  --color-surface: #fff8f5;            /* Base canvas — warm ivory */
+  --color-surface-white: #fffdf8;      /* Elevated canvas — off-white plates */
+  --color-surface-dim: #f6ece5;        /* Muted section fill */
+  --color-surface-container: #dec0b6;  /* Hairline borders, dividers */
+  --color-surface-container-low: #fcf2eb;
+  --color-surface-container-high: #f1e6e0;
+  --color-surface-container-highest: #ebe1da;
+  --color-surface-container-lowest: #ffffff;
+
+  /* ── Studio inversion (deep espresso) ── */
+  --color-surface-dark: #352f2b;       /* Dark bands — listening chamber */
+  --color-surface-dark-soft: #423a34;  /* Raised panels on espresso */
+
+  /* ── Accents ── */
+  --color-primary: #a13a0f;            /* Burnt orange lacquer */
+  --color-primary-dark: #b0461e;       /* Hover — deeper lacquer */
+  --color-primary-light: #ffdbcf;      /* Primary-fixed tint */
+  --color-brass: #b58a45;              /* Brass gold — notation highlights */
+  --color-brass-deep: #7c5817;         /* Brass on light — labels, numerals */
+  --color-brass-fixed: #ffddaf;        /* Brass badge fills */
+  --color-sand: #e9ddc9;               /* Warm sand — trays, toggles */
+  --color-linen: #d8ccba;              /* Raw linen hairline */
+  --color-espresso: #2d2925;           /* Deepest fill — practice booth */
+
+  /* ── Text inks ── */
+  --color-text-primary: #1f1b17;       /* Deep espresso ink */
+  --color-text-secondary: #57423b;     /* Warm umber body ink */
+  --color-text-tertiary: #8b7269;      /* Muted bark metadata */
+  --color-text-inverse: #f9efe8;       /* Ink on espresso */
+
+  /* ── Semantic ── */
+  --color-error: #ba1a1a;
+  --color-success: #4a6b3a;
+  --color-warning-yellow: #fecc80;     /* Secondary-container gold */
+
+  /* ── Typography ──
+   * Playfair Display: score titles, folio headlines, italic numerals.
+   * Source Sans 3: instructional copy, labels, bilingual prose.
+   * CJK display falls back to Noto Serif SC for zh headlines. */
+  --font-display: 'Playfair Display', 'Noto Serif SC', Georgia, serif;
+  --font-body: 'Source Sans 3', 'Noto Sans SC', system-ui, sans-serif;
+  --font-label: 'Source Sans 3', 'Noto Sans SC', system-ui, sans-serif;
+
+  /* ── Spacing Scale ── */
+  --spacing-page-x: 3.5rem;            /* Page horizontal margin (desktop) */
+  --spacing-section-y: 6rem;           /* Section vertical gap */
+  --spacing-card: 1.5rem;              /* Card internal padding */
+  --spacing-card-lg: 2rem;             /* Large card padding */
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ── Base Reset ── */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-surface);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Editorial Headline Hierarchy ── */
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  color: var(--color-text-primary);
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+
+h1 {
+  font-size: 3.5rem;      /* 56px display-hero */
+  font-weight: 600;
+}
+
+h2 {
+  font-size: 2.5rem;      /* 40px headline-lg */
+  font-weight: 600;
+}
+
+h3 {
+  font-size: 1.375rem;    /* 22px headline-sm */
+  font-weight: 500;
+}
+
+/* ── Musical Labels (strict 0.12em tracking) ── */
+.label-caps {
+  font-family: var(--font-label);
+  font-size: 0.6875rem;   /* 11px */
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.label-md {
+  font-family: var(--font-label);
+  font-size: 0.8125rem;   /* 13px */
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+/* Italic Playfair numeral — ledger/stave numbering */
+.serif-num {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* ── Selection ── */
+::selection {
+  background-color: var(--color-primary);
+  color: #fffdf8;
+}
+
+/* ── Focus — burnt-orange border, zero glow ── */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ── Links ── */
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+a:hover {
+  color: var(--color-primary-dark);
+}
+
+/* ── Scrollbar (subtle) ── */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-surface-container);
+  border-radius: 4px;
+}
+
+@media (max-width: 768px) {
+  h1 { font-size: 2.25rem; line-height: 2.75rem; }
+  h2 { font-size: 1.75rem; line-height: 2.25rem; }
 }
