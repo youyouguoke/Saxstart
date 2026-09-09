@@ -54,12 +54,16 @@ export function Header({ lang = 'en', activeCategory }: HeaderProps) {
 
           {/* Right: search + language + mobile hamburger */}
           <div className="flex items-center gap-5">
-            {/* Search icon */}
-            <button className="text-text-secondary hover:text-text-primary transition-colors" aria-label="Search">
+            {/* Search — links to real search page */}
+            <a
+              href={`/${lang}/search/`}
+              className="text-text-secondary hover:text-text-primary transition-colors"
+              aria-label={isZh ? '搜索' : 'Search'}
+            >
               <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
               </svg>
-            </button>
+            </a>
 
             {/* Language toggle — segmented badge with hairline divider */}
             <div className="flex items-center border border-linen rounded font-label text-[11px] uppercase tracking-[0.08em] bg-surface-white">
@@ -113,6 +117,13 @@ export function Header({ lang = 'en', activeCategory }: HeaderProps) {
         <div className="lg:hidden bg-surface border-t border-linen">
           <Container size="page">
             <div className="py-4 space-y-1">
+              <a
+                href={`/${lang}/search/`}
+                className="block py-3 px-2 font-label text-[12px] uppercase tracking-[0.08em] rounded text-text-secondary hover:text-text-primary hover:bg-surface-container-low transition-colors"
+                onClick={() => setMobileOpen(false)}
+              >
+                {isZh ? '🔍 搜索' : '🔍 Search'}
+              </a>
               {SITE_CONFIG.navigation.map((item) => {
                 const label = isZh ? item.labelZh : item.label
                 const isActive = activeCategory === item.href.replace(/\//g, '')
