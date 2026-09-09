@@ -62,94 +62,98 @@
 }
 
 /* ── Base Reset ── */
-* {
-  box-sizing: border-box;
-}
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
 
-html {
-  scroll-behavior: smooth;
-}
+  html {
+    scroll-behavior: smooth;
+  }
 
-body {
-  background-color: var(--color-surface);
-  color: var(--color-text-primary);
-  font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 1.55;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-text-primary);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
 
-/* ── Editorial Headline Hierarchy ── */
-h1, h2, h3, h4 {
-  font-family: var(--font-display);
-  color: var(--color-text-primary);
-  letter-spacing: -0.015em;
-  line-height: 1.15;
-}
+  /* ── Editorial Headline Hierarchy ── */
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    color: var(--color-text-primary);
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+  }
 
-h1 {
-  font-size: 3.5rem;      /* 56px display-hero */
-  font-weight: 600;
-}
+  h1 {
+    font-size: 3.5rem;      /* 56px display-hero */
+    font-weight: 600;
+  }
 
-h2 {
-  font-size: 2.5rem;      /* 40px headline-lg */
-  font-weight: 600;
-}
+  h2 {
+    font-size: 2.5rem;      /* 40px headline-lg */
+    font-weight: 600;
+  }
 
-h3 {
-  font-size: 1.375rem;    /* 22px headline-sm */
-  font-weight: 500;
+  h3 {
+    font-size: 1.375rem;    /* 22px headline-sm */
+    font-weight: 500;
+  }
+
+  /* ── Selection ── */
+  ::selection {
+    background-color: var(--color-primary);
+    color: #fffdf8;
+  }
+
+  /* ── Focus — burnt-orange border, zero glow ── */
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  /* ── Links (utilities can override) ── */
+  a {
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+
+  a:hover {
+    color: var(--color-primary-dark);
+  }
 }
 
 /* ── Musical Labels (strict 0.12em tracking) ── */
-.label-caps {
-  font-family: var(--font-label);
-  font-size: 0.6875rem;   /* 11px */
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-text-secondary);
-}
+@layer components {
+  .label-caps {
+    font-family: var(--font-label);
+    font-size: 0.6875rem;   /* 11px */
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+  }
 
-.label-md {
-  font-family: var(--font-label);
-  font-size: 0.8125rem;   /* 13px */
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--color-text-secondary);
-}
+  .label-md {
+    font-family: var(--font-label);
+    font-size: 0.8125rem;   /* 13px */
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+  }
 
-/* Italic Playfair numeral — ledger/stave numbering */
-.serif-num {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-weight: 400;
-}
-
-/* ── Selection ── */
-::selection {
-  background-color: var(--color-primary);
-  color: #fffdf8;
-}
-
-/* ── Focus — burnt-orange border, zero glow ── */
-:focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 2px;
-}
-
-/* ── Links ── */
-a {
-  color: var(--color-primary);
-  text-decoration: none;
-  transition: color 0.15s ease;
-}
-
-a:hover {
-  color: var(--color-primary-dark);
+  /* Italic Playfair numeral — ledger/stave numbering */
+  .serif-num {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+  }
 }
 
 /* ── Scrollbar (subtle) ── */
@@ -165,6 +169,8 @@ a:hover {
 }
 
 @media (max-width: 768px) {
-  h1 { font-size: 2.25rem; line-height: 2.75rem; }
-  h2 { font-size: 1.75rem; line-height: 2.25rem; }
+  @layer base {
+    h1 { font-size: 2.25rem; line-height: 2.75rem; }
+    h2 { font-size: 1.75rem; line-height: 2.25rem; }
+  }
 }
