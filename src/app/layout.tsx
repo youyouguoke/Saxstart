@@ -60,6 +60,17 @@ export default function RootLayout({
           src="https://plausible.shipsolo.io/js/script.js"
           strategy="afterInteractive"
         />
+        {/* Google Analytics 4 */}
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-NC28MVFD4P"
+          strategy="afterInteractive"
+        />
+        <Script id="ga4-init" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-NC28MVFD4P');`}
+        </Script>
         {/* Feedback Hub Widget */}
         <Script
           src="https://feedback-hub.youyouguoke.workers.dev/widget.js?v=3"
