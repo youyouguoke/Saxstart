@@ -34,12 +34,12 @@ export function useMDXComponents(): MDXComponents {
     
     // Lists
     ul: ({ children, ...props }) => (
-      <ul className="list-disc list-inside mb-4 space-y-2" {...props}>
+      <ul className="list-disc list-outside mb-4 space-y-2 pl-6" {...props}>
         {children}
       </ul>
     ),
     ol: ({ children, ...props }) => (
-      <ol className="list-decimal list-inside mb-4 space-y-2" {...props}>
+      <ol className="list-decimal list-outside mb-4 space-y-2 pl-6" {...props}>
         {children}
       </ol>
     ),
