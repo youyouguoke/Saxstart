@@ -61,7 +61,7 @@ export default async function CategoryPage({ params }: PageProps) {
   return (
     <>
       {/* Hero — background photo under a warm ivory veil (Warm Analog palette) */}
-      {/* Photo sources (Pexels License, free to use): start=8929194 Ksenia Chernaya, basics=28827066 Djenz Van Eysendeyk, playing=4709813 cottonbro, technique=5657267 cottonbro, jazz=9418649 cottonbro, gear=4786236 cottonbro, problems=17593898 */}
+      {/* Photo sources (Pexels License, free to use): start=8929194 Ksenia Chernaya, basics=28827066 Djenz Van Eysendeyk, playing=9418648 cottonbro, technique=5657267 cottonbro, jazz=9418649 cottonbro, gear=5657272 cottonbro, problems=16117639 */}
       <section className="relative overflow-hidden bg-surface border-b border-surface-container">
         <img
           src={`/images/heroes/${category}.jpg`}
