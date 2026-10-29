@@ -60,9 +60,17 @@ export default async function CategoryPage({ params }: PageProps) {
 
   return (
     <>
-      {/* Hero */}
-      <section className="bg-surface-white border-b border-surface-container">
-        <Container size="page" className="py-16 md:py-20">
+      {/* Hero — background photo under a warm ivory veil (Warm Analog palette) */}
+      {/* Photo sources (Pexels License, free to use): start=8929194 Ksenia Chernaya, basics=28827066 Djenz Van Eysendeyk, playing=4709813 cottonbro, technique=5657267 cottonbro, jazz=9418649 cottonbro, gear=4786236 cottonbro, problems=17593898 */}
+      <section className="relative overflow-hidden bg-surface border-b border-surface-container">
+        <img
+          src={`/images/heroes/${category}.jpg`}
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        <div className="absolute inset-0 bg-surface/85" aria-hidden="true" />
+        <Container size="page" className="relative py-16 md:py-20">
           <Breadcrumb items={[
             { label: isZh ? '首页' : 'Home', href: `/${lang}/` },
             { label: label },
