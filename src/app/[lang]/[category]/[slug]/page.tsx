@@ -14,6 +14,7 @@
 
 import { notFound } from 'next/navigation'
 import { MDXRemote } from 'next-mdx-remote/rsc'
+import remarkGfm from 'remark-gfm'
 import {
   Container,
   Breadcrumb,
@@ -158,7 +159,11 @@ export default async function ContentPage({ params }: PageProps) {
                         prose-td:px-4 prose-td:py-3 prose-td:border-b prose-td:border-surface-container
                         prose-li:text-[15px] prose-li:leading-relaxed
         ">
-          <MDXRemote source={content.content} components={components} />
+          <MDXRemote
+            source={content.content}
+            components={components}
+            options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }}
+          />
         </div>
 
         {/* Key Points */}
