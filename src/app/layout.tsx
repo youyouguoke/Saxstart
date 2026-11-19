@@ -77,9 +77,23 @@ gtag('config', 'G-NC28MVFD4P');`}
           data-site-id="saxstart"
           strategy="afterInteractive"
         />
+        {/* Adsterra popunder — right before </head> per dashboard instructions; native tag so it lands in exported HTML */}
+        {process.env.NEXT_PUBLIC_ADSTERRA_POPUNDER_SRC ? (
+          <script
+            data-cfasync="false"
+            src={process.env.NEXT_PUBLIC_ADSTERRA_POPUNDER_SRC}
+          ></script>
+        ) : null}
       </head>
       <body className="min-h-screen flex flex-col bg-surface text-text-primary font-body">
         {children}
+        {/* Adsterra social bar — right above </body> per dashboard instructions */}
+        {process.env.NEXT_PUBLIC_ADSTERRA_SOCIAL_SRC ? (
+          <script
+            data-cfasync="false"
+            src={process.env.NEXT_PUBLIC_ADSTERRA_SOCIAL_SRC}
+          ></script>
+        ) : null}
       </body>
     </html>
   );
