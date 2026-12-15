@@ -129,7 +129,7 @@ export function getAllContent(): ContentItem[] {
     }
     if (a.type === 'lesson') return -1
     if (b.type === 'lesson') return 1
-    return (b.frontmatter.publishedAt || '').localeCompare(a.frontmatter.publishedAt || '')
+    return String(b.frontmatter.publishedAt ?? '').localeCompare(String(a.frontmatter.publishedAt ?? ''))
   })
 
   contentCache = items
