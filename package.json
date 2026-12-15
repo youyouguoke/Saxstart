@@ -6,6 +6,8 @@
     "dev": "next dev",
     "prebuild": "node scripts/generate-search-index.mjs",
     "build": "next build",
+    "build:check": "npm run build && npm run verify:export",
+    "verify:export": "node scripts/verify-static-export.mjs",
     "start": "next start",
     "lint": "eslint"
   },
