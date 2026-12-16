@@ -1,0 +1,58 @@
+# First deploy of this site: build the repository exactly as it is and
+# publish the Next.js static export (output: 'export' -> out/) to GitHub
+# Pages. The existing lint and build are gates before publishing; nothing
+# in the application is modified by this pipeline.
+
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build static export
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Lint
+        run: npm run lint
+      # next.config.ts: output: 'export' writes the site to out/ with
+      # trailingSlash and no basePath, which is what Pages expects.
+      - name: Build
+        run: npm run build
+      - name: Disable Jekyll for the published output
+        run: touch out/.nojekyll
+      - name: Upload static export
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
