@@ -1,6 +1,11 @@
 @import "tailwindcss";
 
 /*
+ * First launch: this stylesheet is published as-is on the site's initial deploy.
+ * Baseline SHA: 7dbc373c419f960786d22e14be2236218e5525f2
+ */
+
+/*
  * SaxStart Design Tokens — Warm Analog Studio
  * Design truth source: stitch_saxstart_analog_studio_homepage/warm_analog_studio/DESIGN.md
  *
