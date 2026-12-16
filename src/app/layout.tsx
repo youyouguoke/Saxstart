@@ -1,3 +1,5 @@
+// First-launch baseline: initial deployment of the repository as-is.
+// Baseline SHA: 7dbc373c419f960786d22e14be2236218e5525f2
 import type { Metadata } from "next";
 import { Playfair_Display, Source_Sans_3 } from "next/font/google";
 import Script from "next/script";
